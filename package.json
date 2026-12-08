@@ -1,0 +1,23 @@
+{
+  "name": "llm-eval-harness",
+  "version": "0.1.0",
+  "description": "Eval harness for LLM prompts: pass rate, latency and token cost per prompt version",
+  "scripts": {
+    "eval": "tsx --env-file-if-exists=.env src/main/cli.ts run",
+    "eval:watch": "tsx --env-file-if-exists=.env src/main/cli.ts watch",
+    "report": "tsx --env-file-if-exists=.env src/main/cli.ts report",
+    "test": "vitest run",
+    "typecheck": "tsc"
+  },
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  }
+}
