@@ -55,6 +55,18 @@ restarts the server; the harness waits for its `health` query before running).
 `results/` contains a baseline run against the offline keyword model (40% pass rate) — the floor a real
 prompt has to beat.
 
+## Offline run (no API credits needed)
+
+```bash
+# terminal 1 — in graphql-ai-resolver
+npm run dev:offline
+# terminal 2 — here
+npm run eval
+```
+
+This evaluates the keyword baseline (~40% pass rate). Start `graphql-ai-resolver` with `npm run dev`
+instead to evaluate the real Claude prompt.
+
 ## Architecture (hexagonal)
 
 ```
