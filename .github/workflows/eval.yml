@@ -1,0 +1,31 @@
+# Runs the eval on demand against a deployed graphql-ai-resolver and fails if quality drops.
+name: eval
+on:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: GraphQL endpoint to evaluate
+        required: true
+      min_pass_rate:
+        description: Minimum pass rate (0-1)
+        default: "0.9"
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run eval -- --min-pass-rate ${{ inputs.min_pass_rate }}
+        env:
+          TARGET_URL: ${{ inputs.target_url }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: results/
