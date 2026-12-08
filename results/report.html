@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eval Report</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+  :root{--bg:#fafafa;--fg:#18181b;--muted:#71717a;--card:#fff;--line:#e4e4e7}
+  @media (prefers-color-scheme:dark){:root{--bg:#0b0b0d;--fg:#f4f4f5;--muted:#a1a1aa;--card:#18181b;--line:#27272a}}
+  body{margin:0;padding:24px;font-family:system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+  h1{margin:0 0 4px} p{color:var(--muted);margin:0 0 20px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(360px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  table{border-collapse:collapse;font-size:13px} th,td{border:1px solid var(--line);padding:4px 8px;text-align:center}
+  td.hit{background:#16a34a33} td.miss{background:#dc262633}
+</style></head><body>
+<h1>Eval report</h1>
+<p>1 run(s) · latest: classify-ticket@1.0.0 on heuristic-v1, 12/30 passed</p>
+<div class="grid">
+  <div class="card"><canvas id="quality"></canvas></div>
+  <div class="card"><canvas id="latency"></canvas></div>
+  <div class="card"><canvas id="cost"></canvas></div>
+  <div class="card"><h3>Category confusion (latest run)</h3><p>rows = expected, columns = predicted</p>
+    <table><tr><th></th><th>ACCOUNT_ACCESS</th><th>BILLING</th><th>BUG</th><th>FEATURE_REQUEST</th><th>HOW_TO</th><th>OTHER</th></tr><tr><th>ACCOUNT_ACCESS</th><td class="hit">4</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><th>BILLING</th><td class=""></td><td class="hit">3</td><td class=""></td><td class=""></td><td class=""></td><td class="miss">1</td></tr><tr><th>BUG</th><td class=""></td><td class="miss">1</td><td class=""></td><td class=""></td><td class=""></td><td class="miss">5</td></tr><tr><th>FEATURE_REQUEST</th><td class=""></td><td class=""></td><td class=""></td><td class="hit">3</td><td class=""></td><td class="miss">2</td></tr><tr><th>HOW_TO</th><td class=""></td><td class="miss">2</td><td class=""></td><td class=""></td><td class="hit">6</td><td class=""></td></tr><tr><th>OTHER</th><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="hit">3</td></tr></table></div>
+</div>
+<script>
+const d = [{"label":"classify-ticket@1.0.0 · 12-08 14:02","model":"heuristic-v1","passRate":40,"categoryAccuracy":63.3,"p50":2,"p95":9,"cost":0,"tokens":2729}];
+const labels = d.map(p => p.label);
+const opts = (title, y) => ({ responsive: true, plugins: { title: { display: true, text: title } }, scales: { y: { beginAtZero: true, title: { display: true, text: y } } } });
+new Chart(quality, { type: "line", data: { labels, datasets: [
+  { label: "Pass rate %", data: d.map(p => p.passRate), tension: .2 },
+  { label: "Category accuracy %", data: d.map(p => p.categoryAccuracy), tension: .2 } ] }, options: { ...opts("Quality", "%"), scales: { y: { min: 0, max: 100 } } } });
+new Chart(latency, { type: "bar", data: { labels, datasets: [
+  { label: "p50 ms", data: d.map(p => p.p50) }, { label: "p95 ms", data: d.map(p => p.p95) } ] }, options: opts("Latency", "ms") });
+new Chart(cost, { type: "bar", data: { labels, datasets: [{ label: "Cost per run (USD)", data: d.map(p => p.cost) }] }, options: opts("Cost", "USD") });
+</script></body></html>
